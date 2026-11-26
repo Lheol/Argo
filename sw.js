@@ -1,4 +1,4 @@
-const CACHE_NAME = "argo-24-25-v3";
+const CACHE_NAME = "argo-24-25-v4";
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", e => {

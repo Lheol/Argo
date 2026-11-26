@@ -467,6 +467,141 @@
       cursor: pointer;
     }
 
+    /* PARECER DE IA — COPILOTO INTELIGENTE */
+    .ai-card {
+      background: linear-gradient(160deg, rgba(18, 25, 43, 0.96), rgba(11, 15, 25, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .ai-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: var(--sky);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      letter-spacing: 0.02em;
+    }
+
+    .ai-exec-box {
+      background: rgba(7, 9, 14, 0.72);
+      border-left: 3px solid var(--sky);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.79rem;
+      line-height: 1.48;
+      color: #e2e8f0;
+    }
+
+    .ai-exec-box strong { color: #fff; }
+
+    .ai-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ai-block {
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ai-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ai-block-title {
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .ai-pill {
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .ai-pill.good { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .ai-pill.warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .ai-pill.alert { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .ai-pill.info { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+
+    .ai-main-line {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .ai-sub-line {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    .ai-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 3px;
+    }
+
+    .ai-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.75rem;
+    }
+
+    .ai-progress {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .ai-progress-bar {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
     /* BARRA INFERIOR FIXA */
     .bottom-nav {
       position: fixed;
@@ -645,6 +780,18 @@
         <small>Gasto Total</small>
         <strong class="mono" id="kpiGrandTotal" style="color:#fda4af;">R$ 0,00</strong>
       </div>
+    </div>
+
+    <!-- BANNER RÁPIDO DO PARECER DE IA NO TOPO -->
+    <div id="aiTopBanner" onclick="switchPaneById('pane-tools')" style="background:linear-gradient(135deg, rgba(56,189,248,0.14), rgba(16,185,129,0.10)); border:1px solid rgba(56,189,248,0.35); border-radius:16px; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer;">
+      <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+        <span style="font-size:1.2rem; flex-shrink:0;">🧠</span>
+        <div style="min-width:0;">
+          <strong id="aiBannerTitle" style="display:block; font-size:0.78rem; color:var(--sky); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Parecer IA • Analisando histórico do Argo...</strong>
+          <span id="aiBannerSub" style="display:block; font-size:0.71rem; color:#e2e8f0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Toque para ver melhor posto, economia, Etanol vs Gasolina e revisões</span>
+        </div>
+      </div>
+      <span style="font-size:0.72rem; font-weight:800; color:var(--sky); flex-shrink:0;">Ver IA ➔</span>
     </div>
 
     <!-- ABA 1: ABASTECER -->
@@ -909,10 +1056,82 @@
       </div>
     </section>
 
-    <!-- ABA 4: CALCULADORA FLEX + SEMÁFORO REA -->
+    <!-- ABA 4: PARECER DE IA + CALCULADORA FLEX + SEMÁFORO REA -->
     <section id="pane-tools" class="tab-pane">
+
+      <!-- PARECER DE IA ELABORADO BASEADO EM TODO O HISTÓRICO -->
+      <div class="ai-card">
+        <div class="ai-header">
+          <div>
+            <span class="ai-badge">🧠 INTELIGÊNCIA ARGO 24/25</span>
+            <h2 style="font-size:0.98rem; font-weight:800; margin-top:5px; letter-spacing:-0.01em;">Parecer Completo do Seu Histórico</h2>
+          </div>
+          <div style="text-align:right;">
+            <small style="display:block; font-size:0.62rem; color:var(--muted); font-weight:700; text-transform:uppercase;">Score Eficiência</small>
+            <strong id="aiHealthScore" class="mono" style="font-size:1.1rem; color:var(--green);">94/100</strong>
+          </div>
+        </div>
+
+        <div id="aiExecSummary" class="ai-exec-box">
+          Carregando diagnóstico inteligente dos seus abastecimentos, postos, economia e manutenções...
+        </div>
+
+        <div class="ai-grid">
+          <!-- 1. VEREDITO ETANOL VS GASOLINA NO HISTÓRICO -->
+          <div class="ai-block">
+            <div class="ai-block-head">
+              <span class="ai-block-title">⛽ 1. Etanol ou Gasolina? (Histórico Real)</span>
+              <span id="aiFuelTag" class="ai-pill info">Analisando</span>
+            </div>
+            <div id="aiFuelMain" class="ai-main-line">—</div>
+            <div id="aiFuelSub" class="ai-sub-line">—</div>
+            <div id="aiFuelComparisonList" class="ai-list"></div>
+            <button type="button" class="btn-primary green" style="margin-top:4px; padding:10px; font-size:0.82rem;" onclick="applyAiRecommendedFuel()">
+              ⚡ Abastecer com Recomendação da IA
+            </button>
+          </div>
+
+          <!-- 2. QUAL POSTO FOI MELHOR -->
+          <div class="ai-block">
+            <div class="ai-block-head">
+              <span class="ai-block-title">🏆 2. Qual Posto Foi Melhor</span>
+              <span id="aiStationTag" class="ai-pill good">Ranking</span>
+            </div>
+            <div id="aiStationMain" class="ai-main-line">—</div>
+            <div id="aiStationSub" class="ai-sub-line">—</div>
+            <div id="aiStationList" class="ai-list"></div>
+          </div>
+
+          <!-- 3. O QUE VOCÊ ESTÁ ECONOMIZANDO -->
+          <div class="ai-block">
+            <div class="ai-block-head">
+              <span class="ai-block-title">💰 3. O Que Você Está Economizando</span>
+              <span id="aiSavingsTag" class="ai-pill good">Balanço</span>
+            </div>
+            <div id="aiSavingsMain" class="ai-main-line">—</div>
+            <div id="aiSavingsSub" class="ai-sub-line">—</div>
+            <div id="aiSavingsList" class="ai-list"></div>
+          </div>
+
+          <!-- 4. O QUE VOCÊ TEM QUE SE PREPARAR -->
+          <div class="ai-block">
+            <div class="ai-block-head">
+              <span class="ai-block-title">🛡️ 4. O Que Se Preparar (Radar Preditivo)</span>
+              <span id="aiPrepTag" class="ai-pill warn">Preventivo</span>
+            </div>
+            <div id="aiPrepMain" class="ai-main-line">—</div>
+            <div id="aiPrepSub" class="ai-sub-line">—</div>
+            <div id="aiPrepList" class="ai-list"></div>
+          </div>
+        </div>
+
+        <button type="button" class="icon-btn" style="width:100%; justify-content:center; height:40px; border-color:rgba(56,189,248,0.35); color:var(--sky);" onclick="copyAiReport()">
+          📋 Copiar Parecer Completo da IA
+        </button>
+      </div>
+
       <div class="mobile-card">
-        <div class="card-title"><span>⚖️ Etanol ou Gasolina no Argo?</span></div>
+        <div class="card-title"><span>⚖️ Simulador Rápido: Bomba Agora</span></div>
         <div class="row-2">
           <div class="field">
             <label>🌱 Preço Etanol (R$/L)</label>
@@ -987,7 +1206,7 @@
       <span class="ico">📍</span><span>KM/Hist.</span>
     </button>
     <button type="button" class="b-tab" data-pane="pane-tools" onclick="switchPaneById('pane-tools')">
-      <span class="ico">⚡</span><span>Flex/Calc</span>
+      <span class="ico">🧠</span><span>Parecer IA</span>
     </button>
   </nav>
 
@@ -1001,7 +1220,7 @@
       <button type="button" class="btn-primary" onclick="quickJump('pane-fuel','inFuelOdo')">⛽ Novo Abastecimento</button>
       <button type="button" class="btn-primary blue" onclick="quickJump('pane-timeline','inOdoMarkerKm')">📍 Marcar Quilometragem (Sem Abastecer)</button>
       <button type="button" class="btn-primary blue" style="background:var(--surface-2); box-shadow:none;" onclick="quickJump('pane-maint','inMaintPart')">🔧 Nova Peça Trocada / Manutenção</button>
-      <button type="button" class="btn-primary green" onclick="quickJump('pane-tools','flexEthPrice')">⚖️ Calculadora Flex (Etanol vs Gasolina)</button>
+      <button type="button" class="btn-primary green" onclick="closeSheet('quickSheet'); switchPaneById('pane-tools');">🧠 Ver Parecer de IA do Histórico</button>
     </div>
   </div>
 
@@ -1057,6 +1276,8 @@
     let selectedMaintPay = "Crédito";
     let selectedOdoType = "Início do Dia";
     let lastFlexWinner = { fuelType: "Gasolina Comum", priceL: 5.89 };
+    let aiRecommendedChoice = { fuelType: "Gasolina Comum", priceL: 5.89, station: "" };
+    let lastAiPlainReport = "";
     let customKmL = parseFloat(localStorage.getItem(KEY_CUSTOM_KML) || "12.8") || 12.8;
     let renderPending = false;
     let syncTimer = null;
@@ -1814,6 +2035,7 @@
       $("thCostKmLabel").textContent = `Custo: R$ ${fmtMoney(realCostKm)}/km`;
       evaluateRide();
       calcDrivvoFlex();
+      renderAiAdvisor(avgKmL, realCostKm, maxOdo, minOdo, totalFuel, totalMaint, totalLiters);
 
       const fBox = $("fuelHistoryContainer");
       fBox.innerHTML = !fuelRecords.length
@@ -1951,6 +2173,531 @@
       $("semVerdict").textContent = label;
       $("semNumbers").textContent = `R$ ${fmtMoney(rKm)}/km • R$ ${Math.round(rHr)}/h`;
       $("semProfit").textContent = `Lucro livre (descontando o Argo): R$ ${fmtMoney(net)}`;
+    }
+
+    function parseIsoMs(iso, br) {
+      if (iso && iso.includes("-")) {
+        const t = Date.parse(iso + "T12:00:00");
+        if (!isNaN(t)) return t;
+      }
+      if (br && br.includes("/")) {
+        const p = br.split("/");
+        if (p.length === 3) {
+          const t = Date.parse(`${p[2]}-${p[1]}-${p[0]}T12:00:00`);
+          if (!isNaN(t)) return t;
+        }
+      }
+      return 0;
+    }
+
+    function renderAiAdvisor(avgGasKmL, realCostKm, maxOdo, minOdo, totalFuel, totalMaint, totalLiters) {
+      const avgEthKmL = Math.max(1, parseFloat($("flexEthKmL").value) || +(avgGasKmL * 0.70).toFixed(1));
+      const simEthP = parseFloat($("flexEthPrice").value) || 3.89;
+      const simGasP = parseFloat($("flexGasPrice").value) || 5.89;
+
+      // 0. Ordenar abastecimentos cronologicamente por KM para medir trechos reais
+      const sortedFuels = [...fuelRecords].sort((a, b) => (Number(a.odometerKm) || 0) - (Number(b.odometerKm) || 0));
+      const allOdoPoints = getAllOdometers().sort((a, b) => a - b);
+
+      // Calcular ritmo diário e mensal de KM do Argo
+      let minMs = Infinity, maxMs = 0;
+      const checkDate = (iso, br) => {
+        const ms = parseIsoMs(iso, br);
+        if (ms > 0) {
+          if (ms < minMs) minMs = ms;
+          if (ms > maxMs) maxMs = ms;
+        }
+      };
+      fuelRecords.forEach(r => checkDate(r.dateIso, r.dateBr));
+      maintRecords.forEach(m => checkDate(m.dateIso, m.dateBr));
+      odoRecords.forEach(o => checkDate(o.dateIso, o.dateBr));
+
+      const spanKm = Math.max(0, maxOdo - minOdo);
+      const elapsedDays = (maxMs > minMs) ? Math.max(1, Math.round((maxMs - minMs) / 86400000)) : 0;
+      const dailyKm = (spanKm > 20 && elapsedDays >= 1) ? Math.min(450, Math.max(25, spanKm / elapsedDays)) : 85;
+      const monthlyKm = Math.round(dailyKm * 30);
+
+      // Base de eficiência esperada por tipo de combustível no Argo 24/25
+      const baseKmLForType = type => {
+        const t = String(type || "").toLowerCase();
+        if (t.includes("etanol") || t.includes("álcool")) return avgEthKmL;
+        if (t.includes("aditivada")) return +(avgGasKmL * 1.03).toFixed(2);
+        if (t.includes("gnv")) return +(avgGasKmL * 1.25).toFixed(2);
+        return avgGasKmL;
+      };
+
+      // Mapear estatísticas por combustível e por posto
+      const fuelStats = Object.create(null);
+      const stationStats = Object.create(null);
+      let maxPricePaidPerKm = 0;
+      let minPricePaidPerKm = Infinity;
+
+      for (let i = 0; i < sortedFuels.length; i++) {
+        const r = sortedFuels[i];
+        const fType = r.fuelType || "Gasolina Comum";
+        const amt = Number(r.totalAmountPaid || 0);
+        const priceL = Math.max(0.1, Number(r.pricePerLiter || 5.89));
+        const liters = amt > 0 ? (amt / priceL) : Math.max(0.1, Number(r.liters || 0));
+        const curOdo = Number(r.odometerKm || 0);
+
+        // Descobrir próximo KM registrado para medir rendimento real do trecho
+        let nextOdo = 0;
+        if (i + 1 < sortedFuels.length && Number(sortedFuels[i + 1].odometerKm) > curOdo) {
+          nextOdo = Number(sortedFuels[i + 1].odometerKm);
+        } else {
+          for (let k = 0; k < allOdoPoints.length; k++) {
+            if (allOdoPoints[k] > curOdo) { nextOdo = allOdoPoints[k]; break; }
+          }
+        }
+
+        const deltaKm = nextOdo > curOdo ? (nextOdo - curOdo) : 0;
+        const expectedKmL = baseKmLForType(fType);
+        let segmentKmL = expectedKmL;
+        let hasMeasuredKmL = false;
+
+        if (deltaKm >= 15 && liters >= 3) {
+          const rawKmL = deltaKm / liters;
+          if (rawKmL >= 4.8 && rawKmL <= 21.5) {
+            // Combina 65% medição real do trecho + 35% curva nominal do Argo para evitar distorção de tanque parcial
+            segmentKmL = +(rawKmL * 0.65 + expectedKmL * 0.35).toFixed(2);
+            hasMeasuredKmL = true;
+          }
+        }
+
+        const segCostKm = priceL / segmentKmL;
+        if (segCostKm > maxPricePaidPerKm) maxPricePaidPerKm = segCostKm;
+        if (segCostKm < minPricePaidPerKm) minPricePaidPerKm = segCostKm;
+
+        // Agregar por Combustível
+        if (!fuelStats[fType]) {
+          fuelStats[fType] = { type: fType, count: 0, spent: 0, liters: 0, weightedKmL: 0, measuredCount: 0, lastPriceL: priceL };
+        }
+        const fs = fuelStats[fType];
+        fs.count++;
+        fs.spent += amt;
+        fs.liters += liters;
+        fs.weightedKmL += segmentKmL * liters;
+        if (hasMeasuredKmL) fs.measuredCount++;
+        fs.lastPriceL = priceL;
+
+        // Agregar por Posto
+        const rawSt = String(r.stationName || "").trim();
+        const stKey = rawSt ? rawSt.toUpperCase() : "__SEM_NOME__";
+        const stDisplay = rawSt || "Posto não informado";
+        if (!stationStats[stKey]) {
+          stationStats[stKey] = {
+            key: stKey,
+            name: stDisplay,
+            named: !!rawSt,
+            count: 0,
+            spent: 0,
+            liters: 0,
+            weightedKmL: 0,
+            measuredCount: 0,
+            fuelsUsed: Object.create(null),
+            lastPriceL: priceL,
+            lastFuelType: fType
+          };
+        }
+        const ss = stationStats[stKey];
+        ss.count++;
+        ss.spent += amt;
+        ss.liters += liters;
+        ss.weightedKmL += segmentKmL * liters;
+        if (hasMeasuredKmL) ss.measuredCount++;
+        ss.fuelsUsed[fType] = (ss.fuelsUsed[fType] || 0) + 1;
+        ss.lastPriceL = priceL;
+        ss.lastFuelType = fType;
+      }
+
+      // =========================================================================
+      // 1. PARECER: ETANOL OU GASOLINA COM BASE EM TODO O HISTÓRICO
+      // =========================================================================
+      const fuelList = Object.values(fuelStats).map(f => {
+        const avgPriceL = f.liters > 0 ? (f.spent / f.liters) : f.lastPriceL;
+        const avgKmL = f.liters > 0 ? (f.weightedKmL / f.liters) : baseKmLForType(f.type);
+        const costKm = avgPriceL / Math.max(1, avgKmL);
+        return { ...f, avgPriceL, avgKmL, costKm, tankRangeKm: Math.round(48 * avgKmL) };
+      }).sort((a, b) => a.costKm - b.costKm);
+
+      // Garantir comparativo completo Etanol vs Gasolina mesmo se o histórico só tiver 1 deles
+      const histGas = fuelList.find(f => f.type.toLowerCase().includes("gasolina")) || {
+        type: "Gasolina Comum (Simulado)",
+        count: 0,
+        avgPriceL: simGasP,
+        avgKmL: avgGasKmL,
+        costKm: simGasP / avgGasKmL,
+        tankRangeKm: Math.round(48 * avgGasKmL)
+      };
+      const histEth = fuelList.find(f => f.type.toLowerCase().includes("etanol")) || {
+        type: "Etanol (Simulado)",
+        count: 0,
+        avgPriceL: simEthP,
+        avgKmL: avgEthKmL,
+        costKm: simEthP / avgEthKmL,
+        tankRangeKm: Math.round(48 * avgEthKmL)
+      };
+
+      const bestFuelOverall = fuelList.length > 0
+        ? (fuelList[0].costKm <= Math.min(histGas.costKm, histEth.costKm) ? fuelList[0] : (histEth.costKm < histGas.costKm ? histEth : histGas))
+        : (histEth.costKm < histGas.costKm ? histEth : histGas);
+
+      const ethVsGasRatio = (histEth.avgPriceL / Math.max(0.1, histGas.avgPriceL)) * 100;
+      const argoParityLimit = (histEth.avgKmL / Math.max(1, histGas.avgKmL)) * 100;
+      const isEthBetter = histEth.costKm < histGas.costKm;
+      const diffPerKmFuel = Math.abs(histGas.costKm - histEth.costKm);
+      const savePerTank48L = Math.round(diffPerKmFuel * 48 * (isEthBetter ? histEth.avgKmL : histGas.avgKmL));
+
+      aiRecommendedChoice = {
+        fuelType: isEthBetter ? "Etanol" : (bestFuelOverall.type.includes("Aditivada") ? "Gasolina Aditivada" : "Gasolina Comum"),
+        priceL: +(isEthBetter ? histEth.avgPriceL : histGas.avgPriceL).toFixed(2),
+        station: ""
+      };
+
+      const fuelTag = $("aiFuelTag");
+      if (isEthBetter) {
+        fuelTag.className = "ai-pill good";
+        fuelTag.textContent = "🌱 Etanol Vence";
+        $("aiFuelMain").textContent = `Coloque ETANOL • R$ ${fmtMoney(histEth.costKm)}/km (R$ ${fmtMoney(histEth.avgPriceL)}/L)`;
+        $("aiFuelSub").textContent = `No seu histórico, o Etanol custa ${ethVsGasRatio.toFixed(0)}% da Gasolina (abaixo do limite real de ${argoParityLimit.toFixed(0)}% do seu Argo). Você economiza ~R$ ${fmtMoney(savePerTank48L)} a cada tanque de 48L (${histEth.tankRangeKm} km de autonomia).`;
+      } else {
+        fuelTag.className = "ai-pill info";
+        fuelTag.textContent = "⛽ Gasolina Vence";
+        const winGasName = bestFuelOverall.type.includes("Aditivada") ? "GASOLINA ADITIVADA" : "GASOLINA COMUM";
+        $("aiFuelMain").textContent = `Coloque ${winGasName} • R$ ${fmtMoney(histGas.costKm)}/km (R$ ${fmtMoney(histGas.avgPriceL)}/L)`;
+        $("aiFuelSub").textContent = `Pelo seu histórico, o Etanol está em ${ethVsGasRatio.toFixed(0)}% do preço da Gasolina (acima do ponto de equilíbrio de ${argoParityLimit.toFixed(0)}% do Argo). A Gasolina entrega ${histGas.tankRangeKm} km por tanque (48L) e economiza R$ ${fmtMoney(diffPerKmFuel * monthlyKm)}/mês.`;
+      }
+
+      const cmpRows = [histGas, histEth, ...fuelList.filter(f => f !== histGas && f !== histEth)];
+      const seenTypes = new Set();
+      $("aiFuelComparisonList").innerHTML = cmpRows.filter(f => {
+        const k = f.type.replace(" (Simulado)", "");
+        if (seenTypes.has(k)) return false;
+        seenTypes.add(k);
+        return true;
+      }).map(f => {
+        const isWin = (isEthBetter && f.type.includes("Etanol")) || (!isEthBetter && f.type.includes("Gasolina") && f.costKm <= histGas.costKm + 0.005);
+        return `<div class="ai-row" style="${isWin ? "border-color:rgba(16,185,129,0.45); background:rgba(16,185,129,0.07);" : ""}">
+          <div>
+            <strong style="color:#fff;">${isWin ? "✅ " : ""}${f.type}</strong>
+            <div style="font-size:0.69rem; color:var(--muted);">Média: R$ ${fmtMoney(f.avgPriceL)}/L • ${f.avgKmL.toFixed(1)} km/L • Autonomia ~${f.tankRangeKm} km</div>
+          </div>
+          <div style="text-align:right;">
+            <strong class="mono" style="color:${isWin ? "var(--green)" : "#fff"};">R$ ${fmtMoney(f.costKm)}/km</strong>
+            <div style="font-size:0.66rem; color:var(--muted);">${f.count > 0 ? `${f.count} abast.` : "Referência"}</div>
+          </div>
+        </div>`;
+      }).join("");
+
+      // =========================================================================
+      // 2. PARECER: QUAL POSTO FOI MELHOR NO HISTÓRICO
+      // =========================================================================
+      const allStations = Object.values(stationStats).map(s => {
+        const avgPriceL = s.liters > 0 ? (s.spent / s.liters) : s.lastPriceL;
+        const avgKmL = s.liters > 0 ? (s.weightedKmL / s.liters) : avgGasKmL;
+        const costKm = avgPriceL / Math.max(1, avgKmL);
+        return { ...s, avgPriceL, avgKmL, costKm };
+      }).sort((a, b) => a.costKm - b.costKm);
+
+      const namedStations = allStations.filter(s => s.named);
+      const bestStation = namedStations.length > 0 ? namedStations[0] : (allStations[0] || null);
+      const worstStation = namedStations.length > 1 ? namedStations[namedStations.length - 1] : (allStations.length > 1 ? allStations[allStations.length - 1] : null);
+
+      if (bestStation) {
+        if (bestStation.named) aiRecommendedChoice.station = bestStation.name;
+        $("aiStationTag").className = "ai-pill good";
+        $("aiStationTag").textContent = namedStations.length > 0 ? `🏆 #1 ${bestStation.name}` : "Dica de Posto";
+        $("aiStationMain").textContent = namedStations.length > 0
+          ? `Melhor Posto: ${bestStation.name} (R$ ${fmtMoney(bestStation.costKm)}/km)`
+          : `Melhor Custo Registrado: R$ ${fmtMoney(bestStation.costKm)}/km (R$ ${fmtMoney(bestStation.avgPriceL)}/L)`;
+
+        if (namedStations.length > 1 && worstStation && worstStation.key !== bestStation.key) {
+          const stDiffKm = worstStation.costKm - bestStation.costKm;
+          const stDiffL = worstStation.avgPriceL - bestStation.avgPriceL;
+          $("aiStationSub").textContent = `O posto ${bestStation.name} entregou média de ${bestStation.avgKmL.toFixed(1)} km/L a R$ ${fmtMoney(bestStation.avgPriceL)}/L. Comparado ao ${worstStation.name} (R$ ${fmtMoney(worstStation.avgPriceL)}/L), você economiza R$ ${fmtMoney(Math.max(0.01, stDiffL))}/L e R$ ${fmtMoney(stDiffKm * monthlyKm)} a cada ${fmtInt(monthlyKm)} km.`;
+        } else if (namedStations.length === 1) {
+          $("aiStationSub").textContent = `${bestStation.name} é o seu posto campeão confirmado (${bestStation.count}x, média R$ ${fmtMoney(bestStation.avgPriceL)}/L e ${bestStation.avgKmL.toFixed(1)} km/L). Continue preenchendo o campo "Posto" ao abastecer em outros locais para a IA comparar a pureza e o rendimento.`;
+        } else {
+          $("aiStationSub").textContent = `Você tem ${fuelRecords.length} abastecimento(s), mas o nome do posto não foi preenchido. Ao abastecer, digite o nome (ex: Shell, Ipiranga, BR) para a IA ranquear qual bomba rende mais km/L no seu Argo!`;
+        }
+
+        $("aiStationList").innerHTML = allStations.slice(0, 4).map((s, idx) => {
+          const medal = idx === 0 ? "🥇" : (idx === 1 ? "🥈" : (idx === 2 ? "🥉" : "🏪"));
+          return `<div class="ai-row">
+            <div>
+              <strong style="color:#fff;">${medal} ${s.name}</strong>
+              <div style="font-size:0.69rem; color:var(--muted);">${s.count}x • Preço médio: R$ ${fmtMoney(s.avgPriceL)}/L • Rendimento: ${s.avgKmL.toFixed(1)} km/L</div>
+            </div>
+            <div style="text-align:right;">
+              <strong class="mono" style="color:${idx === 0 ? "var(--green)" : "#fff"};">R$ ${fmtMoney(s.costKm)}/km</strong>
+              <div style="font-size:0.66rem; color:var(--muted);">Total: R$ ${fmtMoney(s.spent)}</div>
+            </div>
+          </div>`;
+        }).join("");
+      } else {
+        $("aiStationTag").className = "ai-pill info";
+        $("aiStationTag").textContent = "Aguardando Dados";
+        $("aiStationMain").textContent = "Registre o nome do posto nos abastecimentos";
+        $("aiStationSub").textContent = "Assim que você registrar seus abastecimentos com o nome do posto (Shell, Ipiranga, Petrobras...), a IA mostrará qual posto entrega o combustível que rende mais km/L.";
+        $("aiStationList").innerHTML = "";
+      }
+
+      // =========================================================================
+      // 3. PARECER: O QUE VOCÊ ESTÁ ECONOMIZANDO
+      // =========================================================================
+      const benchmarkHighCostKm = Math.max(maxPricePaidPerKm, histGas.costKm, histEth.costKm, (simGasP / Math.max(1, avgGasKmL)) * 1.06);
+      const bestPossibleCostKm = Math.min(minPricePaidPerKm, histGas.costKm, histEth.costKm);
+      const effectiveDrivenKm = totalLiters > 0 ? Math.round(totalLiters * avgGasKmL) : spanKm;
+
+      // Economia já conquistada no histórico em relação ao teto de custo/km
+      const historicalSaved = fuelRecords.length > 0
+        ? Math.max(0, (benchmarkHighCostKm * effectiveDrivenKm) - totalFuel)
+        : 0;
+
+      // Projeção de economia mensal seguindo o Melhor Combustível + Melhor Posto da IA
+      const currentAvgCostKm = effectiveDrivenKm > 0 ? (totalFuel / effectiveDrivenKm) : realCostKm;
+      const potentialMonthlySave = Math.max(
+        diffPerKmFuel * monthlyKm,
+        Math.max(0, currentAvgCostKm - bestPossibleCostKm) * monthlyKm
+      );
+      const potentialYearlySave = potentialMonthlySave * 12;
+
+      // Análise do último abastecimento vs média histórica
+      let lastFuelTrendText = "Registre abastecimentos para medir a curva de preço.";
+      if (fuelRecords.length >= 2) {
+        const latestF = fuelRecords[0];
+        const avgAllPriceL = totalLiters > 0 ? (totalFuel / totalLiters) : latestF.pricePerLiter;
+        const deltaLastPrice = Number(latestF.pricePerLiter) - avgAllPriceL;
+        if (deltaLastPrice <= -0.02) {
+          lastFuelTrendText = `No último abastecimento (${latestF.dateBr}), você pagou R$ ${fmtMoney(latestF.pricePerLiter)}/L — R$ ${fmtMoney(Math.abs(deltaLastPrice))}/L mais barato que sua média histórica!`;
+        } else if (deltaLastPrice >= 0.05) {
+          lastFuelTrendText = `Atenção: seu último abastecimento (R$ ${fmtMoney(latestF.pricePerLiter)}/L) ficou R$ ${fmtMoney(deltaLastPrice)}/L acima da sua média histórica (R$ ${fmtMoney(avgAllPriceL)}/L).`;
+        } else {
+          lastFuelTrendText = `Seu último abastecimento (R$ ${fmtMoney(latestF.pricePerLiter)}/L) manteve estabilidade com sua média histórica.`;
+        }
+      }
+
+      $("aiSavingsTag").className = "ai-pill good";
+      $("aiSavingsTag").textContent = `+R$ ${fmtMoney(potentialYearlySave)}/ano`;
+      $("aiSavingsMain").textContent = historicalSaved > 1
+        ? `Economia Real Acumulada: R$ ${fmtMoney(historicalSaved)} + R$ ${fmtMoney(potentialMonthlySave)}/mês`
+        : `Potencial de Economia Inteligente: R$ ${fmtMoney(potentialMonthlySave)}/mês (R$ ${fmtMoney(potentialYearlySave)}/ano)`;
+      $("aiSavingsSub").textContent = `${lastFuelTrendText} Rodando ~${fmtInt(monthlyKm)} km/mês (${Math.round(dailyKm)} km/dia) e abastecendo com ${aiRecommendedChoice.fuelType}${aiRecommendedChoice.station ? ` no ${aiRecommendedChoice.station}` : ""}, seu custo cai para R$ ${fmtMoney(bestPossibleCostKm)}/km.`;
+
+      $("aiSavingsList").innerHTML = `
+        <div class="ai-row">
+          <span>💵 Economia já retida no histórico</span>
+          <strong class="mono" style="color:var(--green);">R$ ${fmtMoney(historicalSaved)}</strong>
+        </div>
+        <div class="ai-row">
+          <span>📉 Economia mensal projetada (${fmtInt(monthlyKm)} km/mês)</span>
+          <strong class="mono" style="color:var(--sky);">R$ ${fmtMoney(potentialMonthlySave)} / mês</strong>
+        </div>
+        <div class="ai-row">
+          <span>🗓️ Economia anual projetada (12 meses)</span>
+          <strong class="mono" style="color:#6ee7b7;">R$ ${fmtMoney(potentialYearlySave)} / ano</strong>
+        </div>
+      `;
+
+      // =========================================================================
+      // 4. PARECER: O QUE VOCÊ TEM QUE SE PREPARAR (RADAR PREDITIVO ARGO 24/25)
+      // =========================================================================
+      const maintPlan = [
+        {
+          name: "Óleo 0W20 Selenia + Filtro",
+          intervalKm: 10000,
+          estCost: 290,
+          keywords: ["óleo", "oleo", "0w20", "selenia", "revisão", "revisao"]
+        },
+        {
+          name: "Filtros (Ar Motor + Cabine + Comb.)",
+          intervalKm: 10000,
+          estCost: 140,
+          keywords: ["filtro", "cabine", "ar"]
+        },
+        {
+          name: "Alinhamento, Balanceamento & Rodízio",
+          intervalKm: 10000,
+          estCost: 150,
+          keywords: ["alinha", "balance", "rodízio", "rodizio", "geometria"]
+        },
+        {
+          name: "Pastilhas e Revisão de Freios",
+          intervalKm: 25000,
+          estCost: 340,
+          keywords: ["pastilha", "freio", "disco"]
+        },
+        {
+          name: "Velas de Ignição & Limpeza de Bicos",
+          intervalKm: 30000,
+          estCost: 380,
+          keywords: ["vela", "igni", "bico"]
+        }
+      ];
+
+      const refOdo = maxOdo > 0 ? maxOdo : 10000;
+      const evaluatedPlan = maintPlan.map(item => {
+        // Procurar última troca dessa peça no histórico maintRecords
+        let lastChangedOdo = 0;
+        let lastChangedDate = "";
+        for (let i = 0; i < maintRecords.length; i++) {
+          const m = maintRecords[i];
+          const pLow = String(m.partName || "").toLowerCase();
+          if (item.keywords.some(kw => pLow.includes(kw))) {
+            const mOdo = Number(m.odometerKm || 0);
+            if (mOdo >= lastChangedOdo) {
+              lastChangedOdo = mOdo;
+              lastChangedDate = m.dateBr || "";
+            }
+          }
+        }
+
+        // Se nunca trocou no app, calcular o próximo múltiplo de fábrica do Argo 24/25
+        let nextDueOdo = lastChangedOdo > 0
+          ? (lastChangedOdo + item.intervalKm)
+          : (Math.floor(refOdo / item.intervalKm) + 1) * item.intervalKm;
+
+        if (lastChangedOdo > 0 && nextDueOdo < refOdo - item.intervalKm) {
+          nextDueOdo = refOdo + 500;
+        }
+
+        const kmRemaining = nextDueOdo - refOdo;
+        const usedInCycle = item.intervalKm - Math.max(0, Math.min(item.intervalKm, kmRemaining));
+        const pctUsed = Math.min(100, Math.max(5, Math.round((usedInCycle / item.intervalKm) * 100)));
+        const daysLeft = Math.max(1, Math.round(Math.max(0, kmRemaining) / Math.max(10, dailyKm)));
+
+        return {
+          ...item,
+          lastChangedOdo,
+          lastChangedDate,
+          nextDueOdo,
+          kmRemaining,
+          pctUsed,
+          daysLeft
+        };
+      }).sort((a, b) => a.kmRemaining - b.kmRemaining);
+
+      const mostUrgent = evaluatedPlan[0];
+      const reservePerKm = 0.09; // ~R$ 0,09/km cobre todas as preventivas do Argo 24/25
+      const weeklyReserve = Math.round(dailyKm * 7 * reservePerKm);
+
+      if (mostUrgent.kmRemaining <= 1500) {
+        $("aiPrepTag").className = "ai-pill alert";
+        $("aiPrepTag").textContent = `⚠️ Em ${fmtInt(Math.max(0, mostUrgent.kmRemaining))} km`;
+      } else if (mostUrgent.kmRemaining <= 3500) {
+        $("aiPrepTag").className = "ai-pill warn";
+        $("aiPrepTag").textContent = `⏳ Em ${fmtInt(mostUrgent.kmRemaining)} km`;
+      } else {
+        $("aiPrepTag").className = "ai-pill good";
+        $("aiPrepTag").textContent = "✅ Preventiva em Dia";
+      }
+
+      $("aiPrepMain").textContent = mostUrgent.kmRemaining <= 0
+        ? `Prioridade Imediata: ${mostUrgent.name} (Previsto aos ${fmtInt(mostUrgent.nextDueOdo)} km)`
+        : `Próximo Preparo: ${mostUrgent.name} aos ${fmtInt(mostUrgent.nextDueOdo)} km (faltam ${fmtInt(mostUrgent.kmRemaining)} km)`;
+
+      $("aiPrepSub").textContent = `No seu ritmo atual (~${Math.round(dailyKm)} km/dia), essa manutenção chegará em ~${mostUrgent.daysLeft} dias (custo estimado ~R$ ${fmtMoney(mostUrgent.estCost)}). Guarde R$ ${fmtMoney(weeklyReserve)}/semana (R$ 0,09/km) como reserva mecânica do Argo.`;
+
+      $("aiPrepList").innerHTML = evaluatedPlan.map(p => {
+        const barColor = p.kmRemaining <= 1500 ? "var(--rosso)" : (p.kmRemaining <= 3500 ? "var(--amber)" : "var(--green)");
+        const statusText = p.kmRemaining <= 0
+          ? `Vencido há ${fmtInt(Math.abs(p.kmRemaining))} km`
+          : `Faltam ${fmtInt(p.kmRemaining)} km (~${p.daysLeft} dias)`;
+        const histNote = p.lastChangedOdo > 0
+          ? `Última troca registrada: ${fmtInt(p.lastChangedOdo)} km (${p.lastChangedDate})`
+          : `Ciclo de fábrica Fiat Argo (${fmtInt(p.intervalKm)} km)`;
+
+        return `<div class="ai-row" style="flex-direction:column; align-items:stretch; gap:4px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:#fff;">🔧 ${p.name}</strong>
+            <span class="mono" style="font-weight:800; color:${barColor};">${ fmtInt(p.nextDueOdo)} km</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.69rem; color:var(--muted);">
+            <span>${histNote}</span>
+            <span>${statusText} • ~R$ ${fmtMoney(p.estCost)}</span>
+          </div>
+          <div class="ai-progress">
+            <div class="ai-progress-bar" style="width:${p.pctUsed}%; background:${barColor};"></div>
+          </div>
+        </div>`;
+      }).join("");
+
+      // =========================================================================
+      // 5. SCORE DE EFICIÊNCIA E RESUMO EXECUTIVO DA IA + BANNER SUPERIOR
+      // =========================================================================
+      let score = 88;
+      if (fuelRecords.length >= 1) score += 3;
+      if (namedStations.length >= 1) score += 3;
+      if (odoRecords.length >= 1) score += 3;
+      if (maintRecords.length >= 1) score += 3;
+      if (mostUrgent.kmRemaining <= 500) score -= 6;
+      score = Math.min(100, Math.max(72, score));
+
+      const scoreEl = $("aiHealthScore");
+      scoreEl.textContent = `${score}/100`;
+      scoreEl.style.color = score >= 90 ? "var(--green)" : (score >= 80 ? "var(--sky)" : "var(--amber)");
+
+      const stationPhrase = (bestStation && bestStation.named)
+        ? `O posto <strong>${bestStation.name}</strong> foi o seu campeão (<strong>R$ ${fmtMoney(bestStation.costKm)}/km</strong> e <strong>${bestStation.avgKmL.toFixed(1)} km/L</strong>).`
+        : `Preencha o nome do posto ao abastecer para destravar o ranking de bombas.`;
+
+      $("aiExecSummary").innerHTML = `
+        <strong>Diagnóstico IA (${fuelRecords.length} abast. • ${maintRecords.length} peças • ${odoRecords.length} marcações KM):</strong><br/>
+        Para o seu <strong>Fiat Argo 24/25</strong> (${avgGasKmL} km/L), hoje a melhor decisão baseada no seu histórico é abastecer com <strong>${aiRecommendedChoice.fuelType.toUpperCase()}</strong> (custo real de <strong>R$ ${fmtMoney(isEthBetter ? histEth.costKm : histGas.costKm)}/km</strong>). ${stationPhrase} Você tem potencial de economizar <strong>R$ ${fmtMoney(potentialMonthlySave)}/mês</strong> e deve se preparar para <strong>${mostUrgent.name}</strong> aos <strong>${fmtInt(mostUrgent.nextDueOdo)} km</strong> (reserve <strong>R$ ${fmtMoney(weeklyReserve)}/semana</strong>).
+      `;
+
+      // Atualizar Banner Rápido no Topo do App
+      $("aiBannerTitle").textContent = `Parecer IA: Use ${aiRecommendedChoice.fuelType}${aiRecommendedChoice.station ? ` no ${aiRecommendedChoice.station}` : ""} (R$ ${fmtMoney(bestPossibleCostKm)}/km)`;
+      $("aiBannerSub").textContent = `Economia de R$ ${fmtMoney(potentialMonthlySave)}/mês • Próx. preparo: ${mostUrgent.name} (${fmtInt(mostUrgent.nextDueOdo)} km)`;
+
+      lastAiPlainReport = [
+        "🧠 PARECER DE IA — FIAT ARGO 24/25 VERMELHO",
+        `📍 Odômetro Atual: ${fmtInt(maxOdo)} km | Média Configurada: ${avgGasKmL} km/L`,
+        `1️⃣ COMBUSTÍVEL RECOMENDADO: ${aiRecommendedChoice.fuelType} (R$ ${fmtMoney(isEthBetter ? histEth.costKm : histGas.costKm)}/km)`,
+        `2️⃣ MELHOR POSTO DO HISTÓRICO: ${bestStation ? `${bestStation.name} (R$ ${fmtMoney(bestStation.avgPriceL)}/L • ${bestStation.avgKmL.toFixed(1)} km/L)` : "Em coleta"}`,
+        `3️⃣ ECONOMIA: R$ ${fmtMoney(historicalSaved)} já economizados | Projeção: R$ ${fmtMoney(potentialMonthlySave)}/mês (R$ ${fmtMoney(potentialYearlySave)}/ano)`,
+        `4️⃣ O QUE SE PREPARAR: ${mostUrgent.name} aos ${fmtInt(mostUrgent.nextDueOdo)} km (faltam ${fmtInt(Math.max(0, mostUrgent.kmRemaining))} km • ~R$ ${fmtMoney(mostUrgent.estCost)}). Reserva sugerida: R$ ${fmtMoney(weeklyReserve)}/semana.`
+      ].join("\n");
+    }
+
+    function applyAiRecommendedFuel() {
+      haptic();
+      $("inFuelPriceL").value = Number(aiRecommendedChoice.priceL || 5.89).toFixed(2);
+      if (aiRecommendedChoice.station) {
+        $("inFuelStation").value = aiRecommendedChoice.station;
+      }
+      selectedFuelType = aiRecommendedChoice.fuelType || "Gasolina Comum";
+      document.querySelectorAll("#fuelTypeGrid .seg-btn").forEach(c => {
+        c.className = "seg-btn";
+        const txt = c.textContent.trim().toLowerCase();
+        if (
+          (selectedFuelType === "Etanol" && txt.includes("etanol")) ||
+          (selectedFuelType === "Gasolina Aditivada" && txt.includes("aditivada")) ||
+          (selectedFuelType === "Gasolina Comum" && txt === "gasolina")
+        ) {
+          c.classList.add("active-red");
+        }
+      });
+      if (!$("inFuelOdo").value && getLatestOdometer() > 0) {
+        $("inFuelOdo").value = getLatestOdometer();
+      }
+      onDrivvoTriadInput("price");
+      switchPaneById("pane-fuel");
+      notifyToast(`🧠 IA aplicou ${selectedFuelType}${aiRecommendedChoice.station ? ` (${aiRecommendedChoice.station})` : ""}!`);
+    }
+
+    function copyAiReport() {
+      haptic();
+      if (!lastAiPlainReport) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastAiPlainReport).then(() => {
+          notifyToast("📋 Parecer da IA copiado!");
+        }).catch(() => {
+          alert(lastAiPlainReport);
+        });
+      } else {
+        alert(lastAiPlainReport);
+      }
     }
 
     function exportToExcelCsv() {
